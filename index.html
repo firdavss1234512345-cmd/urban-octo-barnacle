@@ -660,4 +660,372 @@
             <div class="hero-emojis">❄️ 🎄 ❄️</div>
             <div class="hero-title">SHEROZ SHOP</div>
             <div class="hero-game">FREE FIRE 💎</div>
-            
+            <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SHEROZ SHOP — Free Fire</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 0%, #1b223c 0%, #0b0e19 60%, #070911 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding-bottom: 95px;
+            overflow-x: hidden;
+        }
+
+        /* Реалистичный мягкий снег */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Верхняя кнопка музыки */
+        .music-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .music-btn {
+            background: linear-gradient(90deg, #00d2ff 0%, #0082ff 100%);
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 11px 22px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 150, 255, 0.45);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Шапка SHEROZ SHOP */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding: 0 4px;
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: 800;
+            color: #b4a7ff;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .circle-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #cbd5e1;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Главный новогодний баннер */
+        .banner {
+            background: linear-gradient(180deg, rgba(44, 48, 94, 0.7) 0%, rgba(21, 25, 50, 0.9) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            border-radius: 22px;
+            padding: 28px 20px;
+            text-align: center;
+            margin-bottom: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .banner-icons {
+            font-size: 30px;
+            margin-bottom: 12px;
+            letter-spacing: 8px;
+        }
+
+        .banner-title {
+            font-size: 25px;
+            font-weight: 800;
+            color: #a5b4fc;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .banner-sub {
+            font-size: 18px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .banner-desc {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 22px;
+        }
+
+        .banner-btn {
+            background: linear-gradient(90deg, #00b4db 0%, #0083b0 100%);
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 13px 26px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 180, 219, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Блок Баланс */
+        .balance-box {
+            background: rgba(13, 20, 38, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+        }
+
+        .balance-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .balance-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .balance-sub {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        /* Раздел Игры / Пополнение */
+        .games-heading {
+            font-size: 17px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-card-selected {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 115px;
+            height: 110px;
+            background: rgba(26, 32, 56, 0.85);
+            border: 1.5px solid #8b5cf6;
+            border-radius: 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.25);
+        }
+
+        .game-fire {
+            font-size: 34px;
+            margin-bottom: 6px;
+        }
+
+        .game-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* Форма покупки алмазов */
+        .order-panel {
+            background: rgba(18, 24, 44, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 16px;
+        }
+
+        .id-field {
+            width: 100%;
+            background: #0b1020;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 12px;
+            padding: 13px 14px;
+            color: #ffffff;
+            font-size: 15px;
+            margin-bottom: 14px;
+            outline: none;
+        }
+
+        .id-field::placeholder {
+            color: #64748b;
+        }
+
+        .packs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .pack-card {
+            background: #101629;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 14px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .pack-card.active {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.15);
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+        }
+
+        .pack-diamonds {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .pack-price {
+            font-size: 13px;
+            font-weight: 600;
+            color: #38bdf8;
+        }
+
+        .pay-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(0, 114, 255, 0.4);
+        }
+
+        /* Нижнее меню БЕЗ КАТАЛОГА */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 64px;
+            background: rgba(10, 14, 26, 0.96);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 40;
+        }
+
+        .tab-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #94a3b8;
+            font-size: 11px;
+            gap: 4px;
+            cursor: pointer;
+            width: 70px;
+        }
+
+        .tab-btn.active {
+            color: #818cf8;
+        }
+
+        .tab-icon {
+            font-size: 18px;
+        }
+
+        .center-plus {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-top: -22px;
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.55);
+            border: 3px solid #0a0e1a;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <audio id="ny-music" loop>
+        <source src="https://pixabay.com" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- Кнопка музыки -->
+        <div class="music-wrap">
+            <button class="music-btn" id="music-btn" onclick="toggleMusic()">
+                🎄 Включить новогоднюю музыку
+            </button>
+        </div>
+
+        <!-- Шапка -->
+        <div class="header">
+            <div class="logo">❄️ SHEROZ SHOP</div>
+            <div class="header-actions">
+                <div class="circle-btn" onclick="goOrder()">🛒</div>
+                <div class="circle-btn" onclick="alert('Профиль: Гость')">👤</div>
+                
