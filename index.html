@@ -1,1 +1,302 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пополнение алмазов Free Fire</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Холст для снега */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Основной контейнер магазина */
+        .container {
+            position: relative;
+            z-index: 2;
+            background: rgba(25, 32, 48, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 165, 0, 0.3);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #ff9900;
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: #a0aec0;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .step-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #e2e8f0;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 2px solid #2d3748;
+            background: #1a202c;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #ff9900;
+        }
+
+        /* Сетка алмазов */
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .package-card {
+            background: #1a202c;
+            border: 2px solid #2d3748;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .package-card:hover {
+            border-color: #ff9900;
+            transform: translateY(-2px);
+        }
+
+        .package-card.active {
+            border-color: #ff9900;
+            background: rgba(255, 153, 0, 0.15);
+            box-shadow: 0 0 15px rgba(255, 153, 0, 0.3);
+        }
+
+        .diamonds {
+            font-size: 18px;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-bottom: 5px;
+        }
+
+        .price {
+            font-size: 15px;
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        /* Кнопка покупки */
+        .buy-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, #ff8800, #ff5500);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: opacity 0.3s;
+        }
+
+        .buy-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Сообщение после нажатия */
+        #order-status {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            color: #4ade80;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="container">
+        <div class="header">
+            <h1>💎 Free Fire Top-Up</h1>
+            <p>Мгновенное пополнение алмазов по ID</p>
+        </div>
+
+        <div class="input-group">
+            <div class="step-title">1. Введите ваш ID игрока:</div>
+            <input type="number" id="player-id" placeholder="Например: 1234567890" required>
+        </div>
+
+        <div class="step-title">2. Выберите количество алмазов:</div>
+        <div class="packages" id="packages-list">
+            <div class="package-card active" data-diamonds="100 + 10 💎" data-price="12 сомони">
+                <div class="diamonds">💎 100 + 10</div>
+                <div class="price">12 сомони</div>
+            </div>
+            <div class="package-card" data-diamonds="310 + 31 💎" data-price="35 сомони">
+                <div class="diamonds">💎 310 + 31</div>
+                <div class="price">35 сомони</div>
+            </div>
+            <div class="package-card" data-diamonds="520 + 52 💎" data-price="58 сомони">
+                <div class="diamonds">💎 520 + 52</div>
+                <div class="price">58 сомони</div>
+            </div>
+            <div class="package-card" data-diamonds="1060 + 106 💎" data-price="115 сомони">
+                <div class="diamonds">💎 1060 + 106</div>
+                <div class="price">115 сомони</div>
+            </div>
+            <div class="package-card" data-diamonds="2180 + 218 💎" data-price="230 сомони">
+                <div class="diamonds">💎 2180 + 218</div>
+                <div class="price">230 сомони</div>
+            </div>
+            <div class="package-card" data-diamonds="Ваучер на неделю" data-price="20 сомони">
+                <div class="diamonds">🎟️ Ваучер (нед.)</div>
+                <div class="price">20 сомони</div>
+            </div>
+        </div>
+
+        <button class="buy-btn" onclick="placeOrder()">Купить сейчас</button>
+        <div id="order-status"></div>
+    </div>
+
+    <script>
+        // Логика выбора карточки с алмазами
+        let selectedDiamonds = "100 + 10 💎";
+        let selectedPrice = "12 сомони";
+
+        const cards = document.querySelectorAll('.package-card');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                cards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                selectedDiamonds = card.getAttribute('data-diamonds');
+                selectedPrice = card.getAttribute('data-price');
+            });
+        });
+
+        // Логика кнопки "Купить"
+        function placeOrder() {
+            const playerId = document.getElementById('player-id').value;
+            const statusDiv = document.getElementById('order-status');
+
+            if (!playerId || playerId.length < 5) {
+                alert('Пожалуйста, введите корректный ID игрока Free Fire!');
+                return;
+            }
+
+            // Ссылка на Telegram (замените YourUsername на ваш ник в Telegram)
+            const telegramUsername = "YourUsername"; 
+            const message = `Здравствуйте! Хочу купить ${selectedDiamonds} за ${selectedPrice}. Мой ID в Free Fire: ${playerId}`;
+            const tgLink = `https://t.me{telegramUsername}?text=${encodeURIComponent(message)}`;
+
+            statusDiv.style.display = 'block';
+            statusDiv.innerHTML = `Заказ сформирован! Переходим в Telegram для оплаты...`;
+
+            // Открываем Telegram с готовым текстом заказа
+            setTimeout(() => {
+                window.open(tgLink, '_blank');
+            }, 800);
+        }
+
+        // Анимация падающего снега
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const snowflakes = [];
+        for (let i = 0; i < 80; i++) {
+            snowflakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 3 + 1,
+                speedY: Math.random() * 1.5 + 0.5,
+                speedX: Math.random() * 0.6 - 0.3
+            });
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.beginPath();
+            for (let flake of snowflakes) {
+                ctx.moveTo(flake.x, flake.y);
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+            }
+            ctx.fill();
+            moveSnow();
+        }
+
+        function moveSnow() {
+            for (let flake of snowflakes) {
+                flake.y += flake.speedY;
+                flake.x += flake.speedX;
+                if (flake.y > height) {
+                    flake.y = 0;
+                    flake.x = Math.random() * width;
+                }
+            }
+        }
+
+        setInterval(drawSnow, 25);
+    </script>
+</body>
+</html>
